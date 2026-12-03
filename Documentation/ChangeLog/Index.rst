@@ -14,6 +14,7 @@ Version 4.0.2
 *   TASK: Add PHP 8.4 and 8.5 compatibility
 *   TASK: Add PHP 8.4 and 8.5 to CI test matrix and runTests.sh
 *   TASK: Update PHPStan to 2.x, add it to CI and fix reported issues
+*   TASK: Fix PHPUnit deprecation and notices for PHPUnit 12 and 13
 
 Version 4.0.1
 =============
