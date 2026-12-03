@@ -267,7 +267,7 @@ class UpdateCropVariantsService
      */
     protected function isSelectedRatioAvailableInCurrentCropVariantConfiguration(
         array $currentPersistedCropVariantConfiguration,
-        array $firstPersistedCropVariantConfiguration
+        array $firstPersistedCropVariantConfiguration,
     ): bool {
         return array_key_exists(
             $firstPersistedCropVariantConfiguration['selectedRatio'],

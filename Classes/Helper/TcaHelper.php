@@ -31,7 +31,7 @@ class TcaHelper
         string $table,
         string $column,
         int $pageUid = 0,
-        string $type = ''
+        string $type = '',
     ): array {
         $tableConfiguration = $this->getTableConfiguration($table);
         if ($tableConfiguration === []) {
@@ -69,7 +69,7 @@ class TcaHelper
         string $column,
         string $type,
         int $pageUid,
-        array &$columnBaseConfiguration
+        array &$columnBaseConfiguration,
     ): void {
         $pageTsConfig = BackendUtility::getPagesTSconfig($pageUid);
 
@@ -237,7 +237,7 @@ class TcaHelper
         string $type,
         string $column,
         array $tableConfiguration,
-        array &$columnBaseConfiguration
+        array &$columnBaseConfiguration,
     ): void {
         if ($type === '') {
             return;
@@ -317,7 +317,7 @@ class TcaHelper
     protected function getTableTypeBaseConfigurationForCrop(
         string $column,
         string $type,
-        array $tableConfiguration
+        array $tableConfiguration,
     ): array {
         $baseConfiguration = $this->getTableTypeBaseConfigurationForColumn($column, $type, $tableConfiguration);
         return [];
@@ -333,7 +333,7 @@ class TcaHelper
     protected function getTableTypeBaseConfigurationForColumn(
         string $column,
         string $type,
-        array $tableConfiguration
+        array $tableConfiguration,
     ): array {
         $tableTypeConfiguration = $this->getTableTypeConfigurationForType($type, $tableConfiguration);
         if ($tableTypeConfiguration === []) {

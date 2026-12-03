@@ -112,7 +112,7 @@ class DataHandlerHook
         string $column,
         string $id,
         string $table,
-        DataHandler $dataHandler
+        DataHandler $dataHandler,
     ): array {
         try {
             $csvListOfIdentifiers = (string)ArrayUtility::getValueByPath(
