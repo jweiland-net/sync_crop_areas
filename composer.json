@@ -37,7 +37,7 @@
 	"require-dev": {
 		"ergebnis/composer-normalize": "^2.44",
 		"friendsofphp/php-cs-fixer": "^3.14",
-		"phpstan/phpstan": "^1.10",
+		"phpstan/phpstan": "^2.1",
 		"roave/security-advisories": "dev-latest",
 		"sbuerk/typo3-cmscomposerinstallers-testingframework-bridge": "^0.1",
 		"typo3/coding-standards": "^0.8",

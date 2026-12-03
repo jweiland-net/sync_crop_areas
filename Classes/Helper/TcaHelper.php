@@ -24,6 +24,8 @@ class TcaHelper
     /**
      * To differ the column configuration and the array key "config" I use "BaseConfiguration" as wording for the
      * column root configuration ($GLOBALS['TCA'][$table]['columns'][$column])
+     *
+     * @return array<array-key, mixed>
      */
     public function getMergedColumnConfiguration(
         string $table,
@@ -59,12 +61,15 @@ class TcaHelper
         return $columnBaseConfiguration;
     }
 
+    /**
+     * @param array<array-key, mixed> $columnBaseConfiguration
+     */
     protected function mergeWithPageTsConfig(
         string $table,
         string $column,
         string $type,
         int $pageUid,
-        &$columnBaseConfiguration
+        array &$columnBaseConfiguration
     ): void {
         $pageTsConfig = BackendUtility::getPagesTSconfig($pageUid);
 
@@ -82,6 +87,9 @@ class TcaHelper
         );
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getMergedCropVariants(string $table, string $column, int $pageUid = 0, string $type = ''): array
     {
         return array_replace_recursive(
@@ -101,6 +109,9 @@ class TcaHelper
         );
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getCropVariants(string $table, string $column, string $path, int $pageUid = 0, string $type = ''): array
     {
         try {
@@ -129,6 +140,8 @@ class TcaHelper
 
     /**
      * Checks TCA of $table for ctrl->type and uses this value to get entry from $record
+     *
+     * @param array<string, mixed> $record
      */
     public function getTypeOfRecord(array $record, string $table): string
     {
@@ -154,6 +167,8 @@ class TcaHelper
 
     /**
      * Returns the column names of a given table which have a relation to sys_file_reference configured in TCA.
+     *
+     * @return list<string>
      */
     public function getColumnsWithFileReferences(string $table): array
     {
@@ -187,12 +202,15 @@ class TcaHelper
                 continue;
             }
 
-            $columnsWithFileReferences[] = $column;
+            $columnsWithFileReferences[] = (string)$column;
         }
 
         return $columnsWithFileReferences;
     }
 
+    /**
+     * @return list<array-key>
+     */
     protected function getTcaConfiguredColumnNamesOfTable(string $table): array
     {
         $tableConfiguration = $this->getTableConfiguration($table);
@@ -212,8 +230,8 @@ class TcaHelper
      *
      * @param string $type The type like "textmedia", "tables", "images", ...
      * @param string $column The column of the type specific table configuration
-     * @param array $tableConfiguration The TCA config of $GLOBALS['TCA'][$table]
-     * @param array $columnBaseConfiguration The TCA config of $GLOBALS['TCA'][$table]['columns'][$column]
+     * @param array<string, mixed> $tableConfiguration The TCA config of $GLOBALS['TCA'][$table]
+     * @param array<array-key, mixed> $columnBaseConfiguration The TCA config of $GLOBALS['TCA'][$table]['columns'][$column]
      */
     protected function mergeWithTypeSpecificConfig(
         string $type,
@@ -248,6 +266,9 @@ class TcaHelper
         );
     }
 
+    /**
+     * @param array<string, mixed> $tableConfiguration
+     */
     protected function tableHasTypeConfiguration(array $tableConfiguration): bool
     {
         if (!array_key_exists('ctrl', $tableConfiguration)) {
@@ -265,6 +286,9 @@ class TcaHelper
         return !empty($tableConfiguration['ctrl']['type']);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getColumnBaseConfiguration(string $table, string $column): array
     {
         $tableConfiguration = $this->getTableConfiguration($table);
@@ -287,8 +311,8 @@ class TcaHelper
      *
      * @param string $column
      * @param string $type
-     * @param array $tableConfiguration
-     * @return array
+     * @param array<string, mixed> $tableConfiguration
+     * @return array<string, mixed>
      */
     protected function getTableTypeBaseConfigurationForCrop(
         string $column,
@@ -302,6 +326,9 @@ class TcaHelper
     /**
      * Returns just the type-individual BaseConfiguration for table and column.
      * $GLOBALS['TCA'][$table]['types'][$type]['columnsOverrides'][$column]
+     *
+     * @param array<string, mixed> $tableConfiguration
+     * @return array<string, mixed>
      */
     protected function getTableTypeBaseConfigurationForColumn(
         string $column,
@@ -326,6 +353,10 @@ class TcaHelper
             : [];
     }
 
+    /**
+     * @param array<string, mixed> $tableConfiguration
+     * @return array<string, mixed>
+     */
     protected function getTableTypeConfigurationForType(string $type, array $tableConfiguration): array
     {
         $tableTypesConfiguration = $this->getTableTypesConfiguration($tableConfiguration);
@@ -336,6 +367,10 @@ class TcaHelper
         return is_array($tableTypesConfiguration[$type]) ? $tableTypesConfiguration[$type] : [];
     }
 
+    /**
+     * @param array<string, mixed> $tableConfiguration
+     * @return array<array-key, mixed>
+     */
     protected function getTableTypesConfiguration(array $tableConfiguration): array
     {
         if (!array_key_exists('types', $tableConfiguration)) {
@@ -345,6 +380,9 @@ class TcaHelper
         return is_array($tableConfiguration['types']) ? $tableConfiguration['types'] : [];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getTableConfiguration(string $table): array
     {
         if (!array_key_exists('TCA', $GLOBALS)) {

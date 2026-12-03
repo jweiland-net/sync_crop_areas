@@ -105,6 +105,9 @@ class DataHandlerHook
         return in_array($table, $disallowedTables, true);
     }
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     protected function getSysFileReferenceRecordsForColumn(
         string $column,
         string $id,
@@ -164,6 +167,9 @@ class DataHandlerHook
         return $sysFileReferenceRecords;
     }
 
+    /**
+     * @param array<string, mixed> $sysFileReferenceRecord
+     */
     protected function updateSysFileReferenceRecord(array $sysFileReferenceRecord): void
     {
         $connection = $this->getConnectionPool()->getConnectionForTable('sys_file_reference');

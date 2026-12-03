@@ -66,6 +66,9 @@ final class SynchronizeCropVariantsCommand extends Command
         return Command::SUCCESS;
     }
 
+    /**
+     * @return array{0: int, 1: int, 2: int} Total, processed and skipped records
+     */
     protected function synchronizeCropVariants(): array
     {
         $counter = 0;

@@ -30,7 +30,7 @@ class UpdateCropVariantsService
      * Default element configuration
      * SF: Copied from ImageManipulationElement
      *
-     * @var array
+     * @var array<string, mixed>
      */
     protected static $defaultConfig = [
         'file_field' => 'uid_local',
@@ -79,8 +79,8 @@ class UpdateCropVariantsService
     /**
      * Copy first found CropArea to all other CropVariants as long as selectedRatio matches
      *
-     * @param array $sysFileReference The full sys_file_reference record to update the crop column for.
-     * @return array The sys_file_reference record with updated crop column. It's up to you to store this record now or not.
+     * @param array<string, mixed> $sysFileReference The full sys_file_reference record to update the crop column for.
+     * @return array<string, mixed> The sys_file_reference record with updated crop column. It's up to you to store this record now or not.
      * @throws InvalidConfigurationException
      */
     public function synchronizeCropVariants(array $sysFileReference): array
@@ -146,6 +146,8 @@ class UpdateCropVariantsService
      * SF: This is a copy from ImageManipulationElement, because I can't access the method as it is declared
      * as protected.
      *
+     * @param array<string, mixed> $baseConfiguration
+     * @return array<string, mixed>
      * @throws InvalidConfigurationException
      */
     protected function populateConfiguration(array $baseConfiguration): array
@@ -195,6 +197,9 @@ class UpdateCropVariantsService
         return $config;
     }
 
+    /**
+     * @param array<string, mixed> $sysFileReference
+     */
     protected function isValidSysFileReference(array $sysFileReference): bool
     {
         if (!array_key_exists('sync_crop_area', $sysFileReference)) {
@@ -248,11 +253,18 @@ class UpdateCropVariantsService
         return true;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getForeignRecord(string $table, int $uid): array
     {
         return BackendUtility::getRecord($table, $uid) ?? [];
     }
 
+    /**
+     * @param array<string, mixed> $currentPersistedCropVariantConfiguration
+     * @param array<string, mixed> $firstPersistedCropVariantConfiguration
+     */
     protected function isSelectedRatioAvailableInCurrentCropVariantConfiguration(
         array $currentPersistedCropVariantConfiguration,
         array $firstPersistedCropVariantConfiguration
