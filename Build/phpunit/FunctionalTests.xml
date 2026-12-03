@@ -5,7 +5,7 @@
          backupGlobals="true"
          beStrictAboutTestsThatDoNotTestAnything="false"
          bootstrap="FunctionalTestsBootstrap.php"
-         cacheResult="false"
+         cacheDirectory="../../.Build/.cache/phpunit"
          colors="true"
          failOnRisky="true"
          failOnWarning="true"

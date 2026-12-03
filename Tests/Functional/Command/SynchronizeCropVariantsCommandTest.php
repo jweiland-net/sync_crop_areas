@@ -15,6 +15,7 @@ use JWeiland\SyncCropAreas\Command\SynchronizeCropVariantsCommand;
 use JWeiland\SyncCropAreas\Service\UpdateCropVariantsService;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\StringInput;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -34,7 +35,7 @@ class SynchronizeCropVariantsCommandTest extends FunctionalTestCase
 
     protected UpdateCropVariantsService|MockObject $updateCropVariantsServiceMock;
 
-    protected InputInterface|MockObject $inputMock;
+    protected InputInterface&Stub $inputStub;
 
     protected OutputInterface|MockObject $outputMock;
 
@@ -43,7 +44,7 @@ class SynchronizeCropVariantsCommandTest extends FunctionalTestCase
         parent::setUp();
 
         $this->updateCropVariantsServiceMock = $this->createMock(UpdateCropVariantsService::class);
-        $this->inputMock = $this->createMock(StringInput::class);
+        $this->inputStub = self::createStub(StringInput::class);
         $this->outputMock = $this->createMock(ConsoleOutput::class);
 
         $this->subject = new SynchronizeCropVariantsCommand(
@@ -57,7 +58,7 @@ class SynchronizeCropVariantsCommandTest extends FunctionalTestCase
         unset(
             $this->subject,
             $this->outputMock,
-            $this->inputMock,
+            $this->inputStub,
             $this->updateCropVariantsServiceMock
         );
 
@@ -83,8 +84,12 @@ class SynchronizeCropVariantsCommandTest extends FunctionalTestCase
                 return true;
             }));
 
+        $this->updateCropVariantsServiceMock
+            ->expects(self::never())
+            ->method('synchronizeCropVariants');
+
         $this->subject->run(
-            $this->inputMock,
+            $this->inputStub,
             $this->outputMock
         );
     }
@@ -122,8 +127,12 @@ class SynchronizeCropVariantsCommandTest extends FunctionalTestCase
                 return $responses[$calls++];
             });
 
+        $this->updateCropVariantsServiceMock
+            ->expects(self::never())
+            ->method('synchronizeCropVariants');
+
         $this->subject->run(
-            $this->inputMock,
+            $this->inputStub,
             $this->outputMock
         );
     }
@@ -161,8 +170,12 @@ class SynchronizeCropVariantsCommandTest extends FunctionalTestCase
                 return $responses[$calls++];
             });
 
+        $this->updateCropVariantsServiceMock
+            ->expects(self::never())
+            ->method('synchronizeCropVariants');
+
         $this->subject->run(
-            $this->inputMock,
+            $this->inputStub,
             $this->outputMock
         );
     }
@@ -208,7 +221,7 @@ class SynchronizeCropVariantsCommandTest extends FunctionalTestCase
             ->willReturn($sysFileReferenceRecord);
 
         $this->subject->run(
-            $this->inputMock,
+            $this->inputStub,
             $this->outputMock
         );
     }
@@ -238,7 +251,7 @@ class SynchronizeCropVariantsCommandTest extends FunctionalTestCase
             ->willReturn(['crop' => '{foo: "bar"}']);
 
         $this->subject->run(
-            $this->inputMock,
+            $this->inputStub,
             $this->outputMock
         );
 

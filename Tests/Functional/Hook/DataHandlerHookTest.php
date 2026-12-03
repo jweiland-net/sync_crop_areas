@@ -67,11 +67,11 @@ class DataHandlerHookTest extends FunctionalTestCase
             ->expects(self::never())
             ->method('getColumnsWithFileReferences');
 
-        /** @var DataHandler|MockObject $dataHandlerMock */
-        $dataHandlerMock = $this->createMock(DataHandler::class);
+        $this->updateCropVariantsServiceMock
+            ->expects(self::never())
+            ->method('synchronizeCropVariants');
 
-        /** @var DataHandler $dataHandler */
-        $dataHandler = $dataHandlerMock;
+        $dataHandler = self::createStub(DataHandler::class);
         $dataHandler->datamap = [];
 
         $this->subject->processDatamap_afterAllOperations($dataHandler);
@@ -84,11 +84,11 @@ class DataHandlerHookTest extends FunctionalTestCase
             ->expects(self::never())
             ->method('getColumnsWithFileReferences');
 
-        /** @var DataHandler|MockObject $dataHandlerMock */
-        $dataHandlerMock = $this->createMock(DataHandler::class);
+        $this->updateCropVariantsServiceMock
+            ->expects(self::never())
+            ->method('synchronizeCropVariants');
 
-        /** @var DataHandler $dataHandler */
-        $dataHandler = $dataHandlerMock;
+        $dataHandler = self::createStub(DataHandler::class);
         $dataHandler->datamap = [
             'tt_content' => [
                 1 => [
@@ -121,11 +121,11 @@ class DataHandlerHookTest extends FunctionalTestCase
             ->expects(self::never())
             ->method('getColumnsWithFileReferences');
 
-        /** @var DataHandler|MockObject $dataHandlerMock */
-        $dataHandlerMock = $this->createMock(DataHandler::class);
+        $this->updateCropVariantsServiceMock
+            ->expects(self::never())
+            ->method('synchronizeCropVariants');
 
-        /** @var DataHandler $dataHandler */
-        $dataHandler = $dataHandlerMock;
+        $dataHandler = self::createStub(DataHandler::class);
         $dataHandler->datamap = [
             $invalidTable => [
                 1 => [
@@ -161,11 +161,7 @@ class DataHandlerHookTest extends FunctionalTestCase
                 return $sysFileReferenceRecord;
             });
 
-        /** @var DataHandler|MockObject $dataHandlerMock */
-        $dataHandlerMock = $this->createMock(DataHandler::class);
-
-        /** @var DataHandler $dataHandler */
-        $dataHandler = $dataHandlerMock;
+        $dataHandler = self::createStub(DataHandler::class);
         $dataHandler->datamap = [
             'sys_file_reference' => [
                 1 => [

@@ -15,6 +15,8 @@ jobs:
         php:
           - '8.2'
           - '8.3'
+          - '8.4'
+          - '8.5'
 
     steps:
       - name: 'Checkout'
@@ -34,6 +36,9 @@ jobs:
 
       - name: 'CGL'
         run: Build/Scripts/runTests.sh -n -p ${{ matrix.php }} -s cgl
+
+      - name: 'PHPStan'
+        run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s phpstan
 
       - name: 'Execute functional tests'
         run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -d mysql -s functional
