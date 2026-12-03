@@ -10,7 +10,7 @@
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Sync Crop Areas',
     'description' => 'Sync first found crop area to all other CropVariants',
-    'version' => '4.0.1',
+    'version' => '4.0.2',
     'category' => 'plugin',
     'state' => 'stable',
     'clearCacheOnLoad' => true,

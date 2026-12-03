@@ -7,6 +7,14 @@
 ChangeLog
 =========
 
+Version 4.0.2
+=============
+
+*   BUGFIX: Use explicit nullable type for `$name` in `SynchronizeCropVariantsCommand` to fix PHP 8.4 deprecation
+*   TASK: Add PHP 8.4 and 8.5 compatibility
+*   TASK: Add PHP 8.4 and 8.5 to CI test matrix and runTests.sh
+*   TASK: Update PHPStan to 2.x, add it to CI and fix reported issues
+
 Version 4.0.1
 =============
 
